@@ -1,0 +1,7 @@
+# BAWAA MEDICAL Robots.txt for Search Engines
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+
+Sitemap: https://bawaamedical.com/sitemap.xml

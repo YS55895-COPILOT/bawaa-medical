@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>BAWAA MEDICAL — Your Trusted Medical & Pet Care Store</title>
+  <meta name="description" content="BAWAA MEDICAL - Premier online e-commerce marketplace for surgical items, pet medicines, and pet accessories. Certified quality, fast express delivery.">
+  <meta name="keywords" content="BAWAA MEDICAL, surgical items, pet accessories, pet medicines, medical supplies, vet medicines, surgical instruments" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://bawaamedical.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BAWAA MEDICAL | Surgical Supplies & Pet Care Store" />
+  <meta property="og:description" content="Quality surgical supplies, pet accessories and pet care products at your fingertips." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B132B',
+              navy: '#1C2541',
+              blue: '#0284C7',
+              teal: '#0D9488',
+              accent: '#38BDF8',
+              gold: '#F59E0B',
+              goldHover: '#D97706'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React 18, Babel & Confetti CDNs -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-slide-in-right { animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    
+    .gradient-brand-text {
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 50%, #0D9488 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .card-hover-shadow {
+      box-shadow: 0 4px 20px -2px rgba(11, 19, 43, 0.06), 0 2px 6px -1px rgba(11, 19, 43, 0.04);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover-shadow:hover {
+      box-shadow: 0 20px 35px -5px rgba(11, 19, 43, 0.12), 0 8px 16px -3px rgba(2, 132, 199, 0.15);
+      transform: translateY(-4px);
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased font-sans min-h-screen selection:bg-sky-500 selection:text-white">
+  
+  <div id="root"></div>
+
+  <!-- APPLICATION CODE -->
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    // --- SEED PRODUCTS DATABASE (INR Pricing) ---
+    const INITIAL_PRODUCTS = [
+      // 1. SURGICAL ITEMS
+      {
+        id: 'surg-001',
+        name: 'BAWAA Premium Surgical Nitrile Gloves (Box of 100)',
+        category: 'surgical',
+        subcategory: 'Gloves',
+        price: 399,
+        originalPrice: 499,
+        rating: 4.9,
+        reviewCount: 412,
+        inStock: true,
+        stockCount: 150,
+        rxRequired: false,
+        medicalGrade: 'ISO 13485 Class I',
+        brand: 'BAWAA Surgical',
+        sku: 'BW-GLV-NIT-100',
+        description: 'Medical-grade, micro-textured powder-free nitrile surgical gloves. Provides superior tactile sensitivity, puncture resistance, and pathogen barrier protection.',
+        keyFeatures: ['100% Latex-Free & Powder-Free', 'Micro-textured fingertips for wet/dry grip', 'Beaded cuff prevents roll-down'],
+        specs: { 'Material': 'Medical Synthetic Nitrile', 'Box Content': '100 Gloves (50 Pairs)', 'Sterilization': 'Gamma Irradiated' },
+        image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80',
+        popular: true,
+        newArrival: true
+      },
+      {
+        id: 'surg-002',
+        name: 'BAWAA Titanium Laparoscopic Surgical Instrument Set (12 Pcs)',
+        category: 'surgical',
+        subcategory: 'Disposable supplies',
+        price: 8499,
+        originalPrice: 9999,
+        rating: 4.9,
+        reviewCount: 142,
+        inStock: true,
+        stockCount: 25,
+        rxRequired: false,
+        medicalGrade: 'ISO 13485 Class IIa',
+        brand: 'BAWAA Surgical',
+        sku: 'BW-SURG-LAP-12',
+        description: 'Titanium laparoscopic surgical instrument set for minimally invasive procedures. Autoclavable graspers, scissors, and needle holders with ergonomic handles.',
+        keyFeatures: ['Grade 5 Titanium & German Stainless Steel', '100% Autoclavable up to 134°C', 'Precision ratcheted handle mechanism'],
+        specs: { 'Material': 'Titanium Alloy & 440C Steel', 'Shaft': '5mm Standard', 'Autoclavable': 'Yes' },
+        image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80',
+        popular: true,
+        newArrival: false
+      },
+      {
+        id: 'surg-003',
+        name: 'BAWAA Clinical Hemostatic Forceps & Scalpel Precision Kit',
+        category: 'surgical',
+        subcategory: 'Medical tapes',
+        price: 1890,
+        originalPrice: 2200,
+        rating: 4.8,
+        reviewCount: 98,
+        inStock: true,
+        stockCount: 40,
+        rxRequired: false,
+        medicalGrade: 'ISO 13485',
+        brand: 'BAWAA Medical Tech',
+        sku: 'BW-HEMO-KIT-09',
+        description: 'Complete soft tissue surgical set including Kelly & Mosquito forceps, Mayo scissors, scalpels with blades, and needle holders.',
+        keyFeatures: ['High-precision interlocking ratchet grip', 'Mirror-polished corrosion resistant finish', 'Sterile stainless tray included'],
+        specs: { 'Material': 'Stainless Steel AISI 420', 'Pieces': '16 Components' },
+        image: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=800&q=80',
+        popular: true,
+        newArrival: true
+      },
+      {
+        id: 'surg-004',
+        name: 'BAWAA Sterile Cotton Gauze Swabs & Medical Tape Combo (Pack of 50)',
+        category: 'surgical',
+        subcategory: 'Gauze',
+        price: 349,
+        originalPrice: 450,
+        rating: 4.7,
+        reviewCount: 180,
+        inStock: true,
+        stockCount: 200,
+        rxRequired: false,
+        medicalGrade: 'CE Certified Sterile',
+        brand: 'BAWAA Surgical',
+        sku: 'BW-GAUZ-50',
+        description: 'Highly absorbent 100% cotton gauze pads combined with hypoallergenic surgical paper tape for wound dressing.',
+        keyFeatures: ['100% Pure cotton gauze', 'Pre-sterilized individual pouches', 'Hypoallergenic paper tape included'],
+        specs: { 'Material': 'Pure Bleached Cotton', 'Gauze Size': '7.5cm x 7.5cm' },
+        image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
+        popular: false,
+        newArrival: true
+      },
+
+      // 2. PET ACCESSORIES
+      {
+        id: 'acc-001',
+        name: 'BAWAA Orthopedic Memory Foam Pet Bed with Waterproof Liner',
+        category: 'pet_accessories',
+        subcategory: 'Beds',
+        price: 3499,
+        originalPrice: 4299,
+        rating: 5.0,
+        reviewCount: 420,
+        inStock: true,
+        stockCount: 35,
+        rxRequired: false,
+        medicalGrade: 'Vet Approved Orthopedic',
+        brand: 'BAWAA RestCare',
+        sku: 'BW-ACC-BED-L',
+        description: 'Therapeutic memory foam pet bed designed for post-surgical recovery, arthritic pets, and senior dogs.',
+        keyFeatures: ['4-inch high density memory foam core', '100% Waterproof tear-resistant liner', 'Machine washable plush cover'],
+        specs: { 'Dimensions': '100cm x 75cm x 10cm', 'Foam': 'CertiPUR-US Orthopedic' },
+        image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=800&q=80',
+        popular: true,
+        newArrival: false
+      },
+      {
+        id: 'acc-002',
+        name: 'BAWAA Soft-Guard Inflatable Surgical Recovery Cone Collar',
+        category: 'pet_accessories',
+        subcategory: 'Pet collars',
+        price: 899,
+        originalPrice: 1199,
+        rating: 4.8,
+        reviewCount: 290,
+        inStock: true,
+        stockCount: 75,
+        rxRequired: false,
+        medicalGrade: 'Vet Recommended',
+        brand: 'BAWAA PostCare',
+        sku: 'BW-ACC-CONE-M',
+        description: 'Comfortable alternative to plastic e-collars. Allows pets to eat and sleep normally while preventing wound licking.',
+        keyFeatures: ['Soft plush fabric prevents chafing', 'Scratch & bite resistant outer canvas', 'Adjustable collar loop'],
+        specs: { 'Sizes Available': 'S, M, L, XL', 'Cleaning': 'Removable Machine Washable Cover' },
+        image: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80',
+        popular: true,
+        newArrival: true
+      },
+      {
+        id: 'acc-003',
+        name: 'BAWAA Ergonomic Stainless Steel Anti-Gulp Pet Bowls Set',
+        category: 'pet_accessories',
+        subcategory: 'Pet bowls',
+        price: 699,
+        originalPrice: 899,
+        rating: 4.7,
+        reviewCount: 165,
+        inStock: true,
+        stockCount: 90,
+        rxRequired: false,
+        brand: 'BAWAA PetCare',
+        sku: 'BW-ACC-BWL-2',
+        description: 'Food-grade stainless steel feeding bowls with non-slip silicone base. Promotes healthy slow digestion.',
+        keyFeatures: ['Food-grade 304 Stainless Steel', 'Non-slip silicone rubber bottom', 'Dishwasher safe'],
+        specs: { 'Capacity': '800ml per bowl', 'Material': '304 Stainless Steel' },
+        image: 'https://images.unsplash.com/photo-1535294435445-d7249524ef2e?auto=format&fit=crop&w=800&q=80',
+        popular: false,
+        newArrival: true
+      },
+
+      // 3. PET MEDICINES
+      {
+        id: 'med-001',
+        name: 'BAWAA Vet-Joint Ultra Advanced Hip & Joint Chewables (120 Ct)',
+        category: 'pet_medicine',
+        subcategory: 'Supplements',
+        price: 1499,
+        originalPrice: 1899,
+        rating: 4.9,
+        reviewCount: 630,
+        inStock: true,
+        stockCount: 110,
+        rxRequired: false,
+        medicalGrade: 'FDA Vet Formulated',
+        brand: 'BAWAA VetCare',
+        sku: 'BW-VET-JNT-120',
+        description: 'Chewable tablets with Glucosamine HCl, Chondroitin, MSM, and Organic Turmeric for joint lubrication and pain relief.',
+        keyFeatures: ['1000mg Glucosamine + 400mg Chondroitin', 'Delicious roast duck flavor pets love', 'NASC Compliant GMP Facility'],
+        specs: { 'Count': '120 Soft Chews', 'Dosage': '1 Chew per 10kg Body Weight' },
+        image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80',
+        popular: true,
+        newArrival: false
+      },
+      {
+        id: 'med-002',
+        name: 'BAWAA Broad-Spectrum Vet Protection Chewables (3-Dose)',
+        category: 'pet_medicine',
+        subcategory: 'Dog medicines',
+        price: 1850,
+        originalPrice: 2200,
+        rating: 4.9,
+        reviewCount: 812,
+        inStock: true,
+        stockCount: 60,
+        rxRequired: true,
+        medicalGrade: 'EPA Registered Vet Medicine',
+        brand: 'BAWAA VetCare',
+        sku: 'BW-PAR-GRD-03',
+        description: 'Monthly oral chewable for dogs that kills fleas, prevents heartworm disease, and treats roundworms & hookworms.',
+        keyFeatures: ['Starts killing fleas in 4 hours', 'Beef-flavored monthly chewable', '100% Heartworm prevention guarantee'],
+        specs: { 'Prescription Needed': 'Yes (Vet Rx Required)', 'Protection Duration': '3 Months (3 Chews)' },
+        image: 'https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=800&q=80',
+        popular: true,
+        newArrival: true
+      },
+      {
+        id: 'med-003',
+        name: 'BAWAA Vet-Digest Probiotic & Multi-Enzyme Powder (250g)',
+        category: 'pet_medicine',
+        subcategory: 'Veterinary care products',
+        price: 899,
+        originalPrice: 1099,
+        rating: 4.8,
+        reviewCount: 215,
+        inStock: true,
+        stockCount: 80,
+        rxRequired: false,
+        medicalGrade: 'Clinical Vet Formula',
+        brand: 'BAWAA VetCare',
+        sku: 'BW-MED-PRO-250',
+        description: 'Concentrated digestive enzyme and probiotic formula for dogs and cats suffering from upset stomach or diarrhea.',
+        keyFeatures: ['5 Billion CFUs live active probiotics', 'Prebiotic fiber blend', 'Easily mixes with food'],
+        specs: { 'Weight': '250 Grams', 'Species': 'Dogs & Cats' },
+        image: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=800&q=80',
+        popular: false,
+        newArrival: true
+      }
+    ];
+
+    // COUPONS
+    const AVAILABLE_COUPONS = {
+      'BAWAA10': { discount: 0.10, label: '10% OFF Any Order' },
+      'PETCARE20': { discount: 0.20, label: '20% OFF Pet Products' },
+      'SURGICAL15': { discount: 0.15, label: '15% OFF Surgical Items' }
+    };
+
+    // MAIN REACT APP
+    function App() {
+      // Products State
+      const [products, setProducts] = useState(() => {
+        try {
+          const saved = localStorage.getItem('bawaa_products_v2');
+          return saved ? JSON.parse(saved) : INITIAL_PRODUCTS;
+        } catch { return INITIAL_PRODUCTS; }
+      });
+
+      // Cart State
+      const [cartItems, setCartItems] = useState(() => {
+        try {
+          const saved = localStorage.getItem('bawaa_cart_v2');
+          return saved ? JSON.parse(saved) : [{ ...INITIAL_PRODUCTS[0], quantity: 1 }];
+        } catch { return []; }
+      });
+
+      // Wishlist State
+      const [wishlistIds, setWishlistIds] = useState(() => {
+        try {
+          const saved = localStorage.getItem('bawaa_wishlist_v2');
+          return saved ? JSON.parse(saved) : ['surg-001', 'med-001'];
+        } catch { return []; }
+      });
+
+      // User Auth State
+      const [user, setUser] = useState(() => {
+        try {
+          const saved = localStorage.getItem('bawaa_user_v2');
+          return saved ? JSON.parse(saved) : {
+            name: 'Dr. Rahul Sharma',
+            email: 'rahul.sharma@bawaamedical.com',
+            phone: '+91 98765 43210',
+            address: '104 Medical Enclave, Sector 18',
+            city: 'New Delhi',
+            pincode: '110001',
+            role: 'admin'
+          };
+        } catch { return null; }
+      });
+
+      // Orders History State
+      const [orders, setOrders] = useState(() => {
+        try {
+          const saved = localStorage.getItem('bawaa_orders_v2');
+          return saved ? JSON.parse(saved) : [
+            {
+              id: 'ORD-2026-9812',
+              date: '2026-08-14',
+              items: [{ ...INITIAL_PRODUCTS[0], quantity: 1 }],
+              total: 399,
+              status: 'Shipped',
+              address: { name: 'Dr. Rahul Sharma', phone: '+91 98765 43210', street: '104 Medical Enclave, Sector 18', city: 'New Delhi', pin: '110001' },
+              paymentMethod: 'Prepaid (UPI)',
+              estimatedDelivery: 'Tomorrow by 2:00 PM'
+            }
+          ];
+        } catch { return []; }
+      });
+
+      // Navigation & Filter States
+      const [selectedCategory, setSelectedCategory] = useState('all');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
+      const [sortBy, setSortBy] = useState('popular');
+      const [rxFilter, setRxFilter] = useState('all');
+      const [maxPrice, setMaxPrice] = useState(10000);
+      const [deliveryLocation, setDeliveryLocation] = useState('New Delhi - 110001');
+      const [appliedCoupon, setAppliedCoupon] = useState(null);
+      const [couponInput, setCouponInput] = useState('');
+      const [couponError, setCouponError] = useState('');
+
+      // UI Modal States
+      const [quickViewProduct, setQuickViewProduct] = useState(null);
+      const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
+      const [wishlistDrawerOpen, setWishlistDrawerOpen] = useState(false);
+      const [checkoutModalOpen, setCheckoutModalOpen] = useState(false);
+      const [checkoutStep, setCheckoutStep] = useState(1);
+      const [trackingModalOpen, setTrackingModalOpen] = useState(false);
+      const [selectedOrderToTrack, setSelectedOrderToTrack] = useState(null);
+      const [authModalOpen, setAuthModalOpen] = useState(false);
+      const [authMode, setAuthMode] = useState('login');
+      const [profileModalOpen, setProfileModalOpen] = useState(false);
+      const [adminDashboardOpen, setAdminDashboardOpen] = useState(false);
+      const [adminTab, setAdminTab] = useState('analytics');
+      const [locationModalOpen, setLocationModalOpen] = useState(false);
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const [newProductModalOpen, setNewProductModalOpen] = useState(false);
+
+      const searchInputRef = useRef(null);
+      const searchContainerRef = useRef(null);
+
+      // Close search suggestions on outside click
+      useEffect(() => {
+        function handleClickOutside(event) {
+          if (searchContainerRef.current && !searchContainerRef.current.contains(event.target)) {
+            setShowSearchSuggestions(false);
+          }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+      }, []);
+
+      // Save to localStorage
+      useEffect(() => { localStorage.setItem('bawaa_products_v2', JSON.stringify(products)); }, [products]);
+      useEffect(() => { localStorage.setItem('bawaa_cart_v2', JSON.stringify(cartItems)); }, [cartItems]);
+      useEffect(() => { localStorage.setItem('bawaa_wishlist_v2', JSON.stringify(wishlistIds)); }, [wishlistIds]);
+      useEffect(() => { localStorage.setItem('bawaa_user_v2', JSON.stringify(user)); }, [user]);
+      useEffect(() => { localStorage.setItem('bawaa_orders_v2', JSON.stringify(orders)); }, [orders]);
+
+      // Cart Calculations
+      const cartSubtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const discountAmount = appliedCoupon ? cartSubtotal * appliedCoupon.discount : 0;
+      const deliveryFee = cartSubtotal > 999 || cartItems.length === 0 ? 0 : 99;
+      const cartTotal = Math.max(0, cartSubtotal - discountAmount + deliveryFee);
+      const cartItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+      // Cart Handlers
+      const handleAddToCart = (product, qty = 1) => {
+        setCartItems(prev => {
+          const exists = prev.find(item => item.id === product.id);
+          if (exists) {
+            return prev.map(item => item.id === product.id ? { ...item, quantity: item.quantity + qty } : item);
+          }
+          return [...prev, { ...product, quantity: qty }];
+        });
+      };
+
+      const handleBuyNow = (product) => {
+        handleAddToCart(product, 1);
+        setQuickViewProduct(null);
+        setCheckoutStep(1);
+        setCheckoutModalOpen(true);
+      };
+
+      const handleUpdateQty = (id, delta) => {
+        setCartItems(prev => prev.map(item => {
+          if (item.id === id) {
+            const newQ = item.quantity + delta;
+            return newQ > 0 ? { ...item, quantity: newQ } : null;
+          }
+          return item;
+        }).filter(Boolean));
+      };
+
+      const handleToggleWishlist = (id) => {
+        setWishlistIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+      };
+
+      const handleApplyCoupon = () => {
+        const code = couponInput.trim().toUpperCase();
+        if (AVAILABLE_COUPONS[code]) {
+          setAppliedCoupon({ code, ...AVAILABLE_COUPONS[code] });
+          setCouponError('');
+        } else {
+          setCouponError('Invalid coupon code. Try BAWAA10 or PETCARE20');
+        }
+      };
+
+      // SEARCH SUBMIT HANDLER (Supports Clicking Search Button or Pressing ENTER)
+      const handleSearchSubmit = (e) => {
+        if (e) e.preventDefault();
+        setShowSearchSuggestions(false);
+        // Reset category filter so search searches across ALL categories (Surgical Items, Pet Accessories, Pet Medicines)
+        setSelectedCategory('all');
+        
+        // Scroll down smoothly to search results
+        const searchResultsEl = document.getElementById('search-results-section');
+        if (searchResultsEl) {
+          searchResultsEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      // LIVE SEARCH AUTO-COMPLETE SUGGESTIONS (Top 5 Matches)
+      const liveSearchSuggestions = useMemo(() => {
+        if (!searchQuery.trim()) return [];
+        const q = searchQuery.toLowerCase().trim();
+        return products.filter(p => {
+          return p.name.toLowerCase().includes(q) ||
+                 p.category.toLowerCase().includes(q) ||
+                 p.subcategory.toLowerCase().includes(q) ||
+                 (p.brand && p.brand.toLowerCase().includes(q)) ||
+                 (p.sku && p.sku.toLowerCase().includes(q));
+        }).slice(0, 5);
+      }, [products, searchQuery]);
+
+      // FILTERED PRODUCTS ENGINE (Case-insensitive & Partial match across all categories)
+      const filteredProducts = useMemo(() => {
+        const q = searchQuery.toLowerCase().trim();
+        const isSearching = q.length > 0;
+
+        return products.filter(p => {
+          // Category Filter (Ignored during global active search!)
+          if (!isSearching) {
+            if (selectedCategory === 'surgical' && p.category !== 'surgical') return false;
+            if (selectedCategory === 'pet_accessories' && p.category !== 'pet_accessories') return false;
+            if (selectedCategory === 'pet_medicine' && p.category !== 'pet_medicine') return false;
+            if (selectedCategory === 'bestsellers' && (!p.popular && p.rating < 4.8)) return false;
+            if (selectedCategory === 'newarrivals' && !p.newArrival) return false;
+            if (selectedCategory === 'offers' && (!p.originalPrice || p.originalPrice <= p.price)) return false;
+          }
+
+          // Case-Insensitive Partial Name, Category, Subcategory, Brand & SKU Search
+          if (isSearching) {
+            const matchName = p.name.toLowerCase().includes(q);
+            const matchCategory = p.category.toLowerCase().includes(q);
+            const matchSub = p.subcategory.toLowerCase().includes(q);
+            const matchBrand = p.brand ? p.brand.toLowerCase().includes(q) : false;
+            const matchSku = p.sku ? p.sku.toLowerCase().includes(q) : false;
+            const matchDesc = p.description ? p.description.toLowerCase().includes(q) : false;
+            
+            if (!matchName && !matchCategory && !matchSub && !matchBrand && !matchSku && !matchDesc) return false;
+          }
+
+          if (rxFilter === 'rx' && !p.rxRequired) return false;
+          if (rxFilter === 'otc' && p.rxRequired) return false;
+          if (p.price > maxPrice) return false;
+
+          return true;
+        }).sort((a, b) => {
+          if (sortBy === 'price-low') return a.price - b.price;
+          if (sortBy === 'price-high') return b.price - a.price;
+          if (sortBy === 'newest') return (b.newArrival ? 1 : 0) - (a.newArrival ? 1 : 0);
+          if (sortBy === 'rating') return b.rating - a.rating;
+          return (b.popular ? 1 : 0) - (a.popular ? 1 : 0);
+        });
+      }, [products, selectedCategory, searchQuery, rxFilter, maxPrice, sortBy]);
+
+      const wishlistedProducts = useMemo(() => {
+        return products.filter(p => wishlistIds.includes(p.id));
+      }, [products, wishlistIds]);
+
+      const bestSellers = useMemo(() => products.filter(p => p.popular), [products]);
+      const surgicalItems = useMemo(() => products.filter(p => p.category === 'surgical'), [products]);
+      const petAccItems = useMemo(() => products.filter(p => p.category === 'pet_accessories'), [products]);
+      const petMedItems = useMemo(() => products.filter(p => p.category === 'pet_medicine'), [products]);
+      const dealItems = useMemo(() => products.filter(p => p.originalPrice && p.originalPrice > p.price), [products]);
+
+      const isSearching = searchQuery.trim().length > 0;
+
+      return (
+        <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+          
+          {/* 1. HEADER / NAVIGATION */}
+          <header className="sticky top-0 z-40 bg-slate-950 text-white border-b border-sky-900/40 shadow-xl">
+            {/* Top Bar */}
+            <div className="bg-slate-900 text-slate-300 text-xs py-1.5 px-4 border-b border-white/10 flex justify-between items-center">
+              <div className="flex items-center gap-3">
+                <span className="text-sky-400 font-bold flex items-center gap-1">
+                  ⚕️ BAWAA MEDICAL • ISO 13485 Certified & FDA Vet Approved
+                </span>
+              </div>
+              <div className="flex items-center gap-4 font-bold text-[11px]">
+                <button onClick={() => setLocationModalOpen(true)} className="text-slate-300 hover:text-sky-300 flex items-center gap-1">
+                  📍 Deliver to: <span className="text-amber-400 font-extrabold">{deliveryLocation}</span>
+                </button>
+                <button onClick={() => { setSelectedOrderToTrack(orders[0]); setTrackingModalOpen(true); }} className="hover:text-sky-300">
+                  📦 Orders & Tracking
+                </button>
+                <button onClick={() => setAdminDashboardOpen(true)} className="text-amber-400 hover:text-amber-300">
+                  🔒 Admin Panel
+                </button>
+              </div>
+            </div>
+
+            {/* Main Header */}
+            <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+              
+              {/* Logo */}
+              <a href="#" onClick={(e) => { e.preventDefault(); setSelectedCategory('all'); setSearchQuery(''); }} className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-teal-400 text-slate-950 flex items-center justify-center font-black text-2xl shadow-lg">
+                  ⚕️
+                </div>
+                <div>
+                  <div className="font-black text-2xl tracking-tight text-white leading-none">
+                    BAWAA <span className="gradient-brand-text">MEDICAL</span>
+                  </div>
+                  <div className="text-[9px] font-bold text-sky-400 tracking-wider uppercase mt-1">
+                    Surgical • Pet Medicine • Accessories
+                  </div>
+                </div>
+              </a>
+
+              {/* SEARCH BAR (With Form Submit & Live Auto-Complete Suggestions Dropdown) */}
+              <div ref={searchContainerRef} className="hidden md:flex flex-1 max-w-xl mx-4 relative">
+                <form onSubmit={handleSearchSubmit} className="w-full flex items-center relative">
+                  <input
+                    ref={searchInputRef}
+                    type="text"
+                    placeholder="Search medicines, surgical items, pet products..."
+                    value={searchQuery}
+                    onFocus={() => setShowSearchSuggestions(true)}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      setShowSearchSuggestions(true);
+                    }}
+                    className="w-full pl-4 pr-20 py-2.5 bg-slate-900 border border-sky-500/30 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-400 shadow-inner"
+                  />
+                  {searchQuery && (
+                    <button 
+                      type="button" 
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-16 top-2.5 text-slate-400 hover:text-white text-xs font-bold px-1.5"
+                      title="Clear search query"
+                    >
+                      ✕
+                    </button>
+                  )}
+                  <button 
+                    type="submit"
+                    className="absolute right-1 top-1 bottom-1 px-3 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs rounded-lg transition-colors flex items-center gap-1 shadow"
+                  >
+                    🔍 Search
+                  </button>
+                </form>
+
+                {/* LIVE SEARCH AUTO-COMPLETE SUGGESTIONS DROPDOWN */}
+                {showSearchSuggestions && searchQuery.trim().length > 0 && (
+                  <div className="absolute top-full left-0 right-0 mt-1 bg-white text-slate-900 rounded-2xl shadow-2xl border border-sky-200 z-50 overflow-hidden text-xs animate-fade-in">
+                    <div className="p-2 bg-slate-900 text-sky-300 font-bold text-[11px] flex justify-between items-center">
+                      <span>Matching Products ({liveSearchSuggestions.length})</span>
+                      <span className="text-slate-400 font-normal">Click item to open details</span>
+                    </div>
+
+                    {liveSearchSuggestions.length > 0 ? (
+                      <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto">
+                        {liveSearchSuggestions.map(item => (
+                          <div 
+                            key={item.id}
+                            onClick={() => {
+                              setShowSearchSuggestions(false);
+                              setQuickViewProduct(item);
+                            }}
+                            className="p-3 hover:bg-sky-50 cursor-pointer flex items-center gap-3 transition-colors"
+                          >
+                            <img src={item.image} alt={item.name} className="w-10 h-10 object-cover rounded-lg border bg-slate-50" />
+                            <div className="flex-1 min-w-0">
+                              <h5 className="font-bold text-slate-900 text-xs truncate">{item.name}</h5>
+                              <div className="flex items-center gap-2 text-[11px]">
+                                <span className="text-sky-600 font-extrabold">₹{item.price.toLocaleString('en-IN')}</span>
+                                <span className="text-slate-400">•</span>
+                                <span className="text-slate-500 capitalize">{item.category}</span>
+                              </div>
+                            </div>
+                            {item.rxRequired && <span className="bg-rose-100 text-rose-700 text-[9px] font-bold px-1.5 py-0.5 rounded">Rx</span>}
+                          </div>
+                        ))}
+                        
+                        <div 
+                          onClick={handleSearchSubmit}
+                          className="p-2.5 bg-slate-100 hover:bg-slate-200 text-center font-bold text-sky-700 cursor-pointer border-t"
+                        >
+                          View all matching results for "{searchQuery}" →
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="p-4 text-center text-slate-500 font-bold text-xs">
+                        No matching products for "{searchQuery}". Press Enter to search catalog.
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-3">
+                
+                {/* Wishlist Icon */}
+                <button 
+                  onClick={() => setWishlistDrawerOpen(true)}
+                  className="relative p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:text-amber-400 transition-colors flex items-center gap-1.5 text-xs font-bold"
+                  title="View Saved Wishlist"
+                >
+                  <span className="text-rose-500 text-sm">❤️</span>
+                  <span className="hidden sm:inline">Wishlist</span>
+                  {wishlistIds.length > 0 && (
+                    <span className="bg-rose-500 text-white font-black text-[10px] px-1.5 py-0.2 rounded-full">
+                      {wishlistIds.length}
+                    </span>
+                  )}
+                </button>
+
+                {/* Cart Button */}
+                <button 
+                  onClick={() => setCartDrawerOpen(true)}
+                  className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs shadow-lg transition-all"
+                >
+                  🛒 <span>Cart</span>
+                  {cartItemCount > 0 && (
+                    <span className="bg-slate-950 text-white font-black text-[10px] px-2 py-0.5 rounded-full">
+                      {cartItemCount}
+                    </span>
+                  )}
+                </button>
+
+                {/* Account / User */}
+                {user ? (
+                  <button 
+                    onClick={() => setProfileModalOpen(true)}
+                    className="hidden sm:flex items-center gap-2 px-3 py-2 bg-slate-900 border border-sky-500/30 rounded-xl text-xs font-bold text-white hover:bg-slate-800"
+                  >
+                    <div className="w-6 h-6 rounded-lg bg-sky-500 text-slate-950 font-black flex items-center justify-center text-xs">
+                      {user.name.charAt(0)}
+                    </div>
+                    <span className="max-w-[100px] truncate">{user.name}</span>
+                  </button>
+                ) : (
+                  <button 
+                    onClick={() => { setAuthMode('login'); setAuthModalOpen(true); }}
+                    className="px-3.5 py-2 bg-slate-900 border border-slate-700 text-white font-bold rounded-xl text-xs hover:bg-slate-800"
+                  >
+                    Login / Sign Up
+                  </button>
+                )}
+
+                {/* Mobile Menu Toggle */}
+                <button 
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200"
+                >
+                  ☰
+                </button>
+
+              </div>
+
+            </div>
+
+            {/* MOBILE SEARCH BAR IN HEADER */}
+            <div className="md:hidden px-4 pb-3">
+              <form onSubmit={handleSearchSubmit} className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Search medicines, surgical items, pet products..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="flex-1 px-3 py-2 bg-slate-900 border border-sky-500/30 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none"
+                />
+                <button type="submit" className="px-4 py-2 bg-sky-500 text-slate-950 font-bold text-xs rounded-xl shadow">
+                  Search
+                </button>
+              </form>
+            </div>
+
+            {/* Category Nav Sub-Bar */}
+            <nav className="bg-slate-900 border-t border-white/10 text-xs px-4 py-1.5">
+              <div className="max-w-7xl mx-auto flex items-center justify-between overflow-x-auto no-scrollbar">
+                <div className="flex gap-2">
+                  {[
+                    { id: 'all', label: 'All Categories' },
+                    { id: 'surgical', label: '🏥 Surgical Items' },
+                    { id: 'pet_accessories', label: '🐶 Pet Accessories' },
+                    { id: 'pet_medicine', label: '💊 Pet Medicines' },
+                    { id: 'bestsellers', label: '⭐ Best Sellers' },
+                    { id: 'newarrivals', label: '🆕 New Arrivals' },
+                    { id: 'offers', label: '⚡ Deals & Offers' }
+                  ].map(cat => (
+                    <button
+                      key={cat.id}
+                      onClick={() => {
+                        setSelectedCategory(cat.id);
+                        setSearchQuery('');
+                        const catalogEl = document.getElementById('catalog');
+                        if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className={`px-3.5 py-1.5 rounded-lg font-bold whitespace-nowrap transition-all ${
+                        selectedCategory === cat.id && !isSearching ? 'bg-sky-500 text-slate-950 shadow' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </nav>
+          </header>
+
+          {/* DEDICATED SEARCH RESULTS SECTION (Displayed immediately when user is searching!) */}
+          {isSearching ? (
+            <div id="search-results-section" className="max-w-7xl mx-auto px-4 py-8 space-y-6 flex-1 w-full animate-fade-in">
+              <div className="bg-white rounded-3xl border border-sky-200 p-6 shadow-md space-y-6">
+                
+                <div className="flex justify-between items-center flex-wrap gap-4 border-b pb-4">
+                  <div>
+                    <span className="text-xs font-bold text-sky-600 uppercase tracking-wider">Marketplace Search</span>
+                    <h2 className="text-3xl font-black text-slate-900 mt-0.5">
+                      Search Results for <span className="gradient-brand-text">"{searchQuery}"</span>
+                    </h2>
+                    <p className="text-xs text-slate-500 font-medium mt-1">
+                      Found {filteredProducts.length} matching items across Surgical Items, Pet Accessories & Pet Medicines.
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <button 
+                      onClick={() => { setSearchQuery(''); setSelectedCategory('all'); }}
+                      className="px-4 py-2 bg-slate-100 hover:bg-rose-100 text-rose-700 font-bold text-xs rounded-xl border transition-colors flex items-center gap-1"
+                    >
+                      Clear Search ✕
+                    </button>
+                  </div>
+                </div>
+
+                {/* Search Filter Bar */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs">
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">Prescription Status</label>
+                    <select value={rxFilter} onChange={(e) => setRxFilter(e.target.value)} className="w-full p-2 bg-white border rounded-xl font-bold">
+                      <option value="all">All (Rx & OTC Items)</option>
+                      <option value="rx">Prescription Required (Rx Only)</option>
+                      <option value="otc">Over-The-Counter (OTC Only)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">Max Price: ₹{maxPrice.toLocaleString('en-IN')}</label>
+                    <input type="range" min="300" max="10000" step="100" value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="w-full accent-sky-600" />
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">Sort Results By</label>
+                    <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="w-full p-2 bg-white border rounded-xl font-bold">
+                      <option value="popular">Most Popular</option>
+                      <option value="price-low">Price: Low to High</option>
+                      <option value="price-high">Price: High to Low</option>
+                      <option value="rating">Highest Rated</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* SEARCH RESULTS GRID OR NO PRODUCTS FOUND SCREEN */}
+                {filteredProducts.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {filteredProducts.map(p => (
+                      <ProductCard key={p.id} product={p} onAddToCart={handleAddToCart} onBuyNow={handleBuyNow} onToggleWishlist={handleToggleWishlist} isWishlisted={wishlistIds.includes(p.id)} onQuickView={setQuickViewProduct} />
+                    ))}
+                  </div>
+                ) : (
+                  /* REQUIRED CLEAR "NO PRODUCTS FOUND" SCREEN */
+                  <div className="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8 space-y-4 max-w-xl mx-auto shadow-sm">
+                    <div className="w-20 h-20 bg-sky-50 text-sky-600 rounded-full flex items-center justify-center mx-auto text-3xl font-black border border-sky-100">
+                      🔍
+                    </div>
+                    <h4 className="font-extrabold text-slate-900 text-2xl">No Products Found</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
+                      We couldn't find any medical or pet products matching <span className="font-bold text-sky-600">"{searchQuery}"</span>.
+                    </p>
+                    <div className="p-3 bg-slate-50 border rounded-2xl text-[11px] text-slate-500 max-w-sm mx-auto font-medium">
+                      💡 Try searching for broader terms like <span className="font-bold text-slate-700">gloves</span>, <span className="font-bold text-slate-700">bed</span>, <span className="font-bold text-slate-700">joint</span>, or <span className="font-bold text-slate-700">surgical</span>.
+                    </div>
+                    <div className="pt-2">
+                      <button 
+                        onClick={() => {
+                          setSearchQuery('');
+                          setSelectedCategory('all');
+                        }}
+                        className="px-6 py-3 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs rounded-xl shadow uppercase tracking-wider transition-all"
+                      >
+                        Clear Search & View All Products
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+              </div>
+            </div>
+          ) : (
+            /* REGULAR HOMEPAGE LAYOUT WHEN NOT SEARCHING */
+            <React.Fragment>
+              {/* 2. HERO SECTION */}
+              <section className="bg-slate-950 text-white py-12 px-4 border-b border-sky-900/30 relative overflow-hidden">
+                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                  
+                  <div className="lg:col-span-7 space-y-5">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-bold">
+                      <span>✨ ISO 13485 CERTIFIED & FDA VET APPROVED</span>
+                    </div>
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
+                      Your Trusted <br />
+                      <span className="gradient-brand-text">Medical & Pet Care Store</span>
+                    </h1>
+                    <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-medium">
+                      Quality surgical supplies, pet accessories and pet care products at your fingertips. Guaranteed sterile packaging & cold-chain express dispatch.
+                    </p>
+
+                    <div className="flex flex-wrap gap-3 pt-2">
+                      <button 
+                        onClick={() => {
+                          const el = document.getElementById('catalog');
+                          if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }} 
+                        className="px-8 py-3.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs rounded-xl shadow-lg uppercase tracking-wider transition-all"
+                      >
+                        Shop Now
+                      </button>
+                      <button 
+                        onClick={() => {
+                          setSelectedCategory('all');
+                          const el = document.getElementById('catalog');
+                          if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }} 
+                        className="px-6 py-3.5 bg-slate-900 border border-sky-400/30 text-sky-300 hover:bg-slate-800 font-bold text-xs rounded-xl transition-all"
+                      >
+                        Explore Products
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Visual Banner Cards */}
+                  <div className="lg:col-span-5 grid grid-cols-1 gap-3">
+                    <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-950 border border-sky-500/30 flex items-center justify-between">
+                      <div>
+                        <span className="text-xs font-bold text-sky-400 uppercase">Hospital Grade</span>
+                        <h4 className="font-extrabold text-white text-base">Surgical Supplies</h4>
+                        <p className="text-xs text-slate-400">Nitrile gloves, instruments & sterile drapes.</p>
+                      </div>
+                      <span className="text-3xl">🏥</span>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-950 border border-teal-500/30 flex items-center justify-between">
+                      <div>
+                        <span className="text-xs font-bold text-teal-400 uppercase">Vet Formulated</span>
+                        <h4 className="font-extrabold text-white text-base">Pet Medicines</h4>
+                        <p className="text-xs text-slate-400">FDA vet chewables, parasite control & Rx items.</p>
+                      </div>
+                      <span className="text-3xl">💊</span>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-950 border border-amber-500/30 flex items-center justify-between">
+                      <div>
+                        <span className="text-xs font-bold text-amber-400 uppercase">Vet Recommended</span>
+                        <h4 className="font-extrabold text-white text-base">Pet Accessories</h4>
+                        <p className="text-xs text-slate-400">Orthopedic beds, surgical cones & bowls.</p>
+                      </div>
+                      <span className="text-3xl">🐶</span>
+                    </div>
+                  </div>
+
+                </div>
+              </section>
+
+              {/* 3. CATEGORY CARDS SECTION */}
+              <section className="max-w-7xl mx-auto px-4 py-10">
+                <h3 className="text-2xl font-black text-slate-900 mb-6">Explore Top Categories</h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {/* Category 1: Surgical Items */}
+                  <div className="bg-white rounded-3xl border border-slate-200 p-6 card-hover-shadow space-y-4 flex flex-col justify-between">
+                    <div>
+                      <div className="h-44 rounded-2xl overflow-hidden mb-4 bg-slate-100 relative">
+                        <img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80" className="w-full h-full object-cover" />
+                        <span className="absolute top-3 left-3 bg-sky-900 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">ISO 13485</span>
+                      </div>
+                      <h4 className="text-xl font-extrabold text-slate-900">1. 🏥 Surgical Items</h4>
+                      <p className="text-xs text-slate-500 mt-1">Medical grade nitrile gloves, surgical instruments, scalpels, sterile gauze & dressings.</p>
+                    </div>
+                    <button 
+                      onClick={() => {
+                        setSelectedCategory('surgical');
+                        const el = document.getElementById('catalog');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl"
+                    >
+                      Shop Surgical Now →
+                    </button>
+                  </div>
+
+                  {/* Category 2: Pet Accessories */}
+                  <div className="bg-white rounded-3xl border border-slate-200 p-6 card-hover-shadow space-y-4 flex flex-col justify-between">
+                    <div>
+                      <div className="h-44 rounded-2xl overflow-hidden mb-4 bg-slate-100 relative">
+                        <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=800&q=80" className="w-full h-full object-cover" />
+                        <span className="absolute top-3 left-3 bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Vet Recommended</span>
+                      </div>
+                      <h4 className="text-xl font-extrabold text-slate-900">2. 🐶 Pet Accessories</h4>
+                      <p className="text-xs text-slate-500 mt-1">Orthopedic recovery beds, soft surgical cones, anti-gulp bowls, leashes & collars.</p>
+                    </div>
+                    <button 
+                      onClick={() => {
+                        setSelectedCategory('pet_accessories');
+                        const el = document.getElementById('catalog');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl"
+                    >
+                      Shop Accessories Now →
+                    </button>
+                  </div>
+
+                  {/* Category 3: Pet Medicines */}
+                  <div className="bg-white rounded-3xl border border-slate-200 p-6 card-hover-shadow space-y-4 flex flex-col justify-between">
+                    <div>
+                      <div className="h-44 rounded-2xl overflow-hidden mb-4 bg-slate-100 relative">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80" className="w-full h-full object-cover" />
+                        <span className="absolute top-3 left-3 bg-teal-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">FDA Vet Approved</span>
+                      </div>
+                      <h4 className="text-xl font-extrabold text-slate-900">3. 💊 Pet Medicines</h4>
+                      <p className="text-xs text-slate-500 mt-1">Joint & mobility chewables, broad-spectrum parasite protection, probiotics & Rx items.</p>
+                    </div>
+                    <button 
+                      onClick={() => {
+                        setSelectedCategory('pet_medicine');
+                        const el = document.getElementById('catalog');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl"
+                    >
+                      Shop Medicines Now →
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              {/* 4. HOMEPAGE PRODUCT ROWS */}
+              <div className="max-w-7xl mx-auto px-4 py-6 space-y-12 flex-1">
+                
+                {/* Row 1: Best Sellers */}
+                <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+                  <div className="flex justify-between items-center border-b pb-3">
+                    <div>
+                      <h3 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">⭐ Best Sellers</h3>
+                      <p className="text-xs text-slate-500">Popular items trusted by doctors & pet parents</p>
+                    </div>
+                    <button onClick={() => setSelectedCategory('bestsellers')} className="text-xs font-bold text-sky-600 hover:underline">View All Best Sellers →</button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {bestSellers.map(p => (
+                      <ProductCard key={p.id} product={p} onAddToCart={handleAddToCart} onBuyNow={handleBuyNow} onToggleWishlist={handleToggleWishlist} isWishlisted={wishlistIds.includes(p.id)} onQuickView={setQuickViewProduct} />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Row 2: Surgical Essentials */}
+                <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+                  <div className="flex justify-between items-center border-b pb-3">
+                    <div>
+                      <h3 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">🏥 Surgical Essentials</h3>
+                      <p className="text-xs text-slate-500">ISO-certified instruments, gloves & sterile consumables</p>
+                    </div>
+                    <button onClick={() => setSelectedCategory('surgical')} className="text-xs font-bold text-sky-600 hover:underline">View Surgical Catalog →</button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {surgicalItems.map(p => (
+                      <ProductCard key={p.id} product={p} onAddToCart={handleAddToCart} onBuyNow={handleBuyNow} onToggleWishlist={handleToggleWishlist} isWishlisted={wishlistIds.includes(p.id)} onQuickView={setQuickViewProduct} />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Row 3: Pet Medicines */}
+                <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
+                  <div className="flex justify-between items-center border-b pb-3">
+                    <div>
+                      <h3 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">💊 Pet Medicines & Healthcare</h3>
+                      <p className="text-xs text-slate-500">FDA vet approved pharmaceuticals, supplements & chewables</p>
+                    </div>
+                    <button onClick={() => setSelectedCategory('pet_medicine')} className="text-xs font-bold text-sky-600 hover:underline">View All Medicines →</button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {petMedItems.map(p => (
+                      <ProductCard key={p.id} product={p} onAddToCart={handleAddToCart} onBuyNow={handleBuyNow} onToggleWishlist={handleToggleWishlist} isWishlisted={wishlistIds.includes(p.id)} onQuickView={setQuickViewProduct} />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Row 4: Special Deals */}
+                <div className="bg-slate-950 text-white rounded-3xl p-6 border border-amber-400/30 shadow-xl space-y-4">
+                  <div className="flex justify-between items-center border-b border-white/10 pb-3">
+                    <div>
+                      <h3 className="text-xl font-extrabold text-white flex items-center gap-2">⚡ Deals & Offers</h3>
+                      <p className="text-xs text-slate-400">Discounted surgical tools & pet supplies</p>
+                    </div>
+                    <span className="px-3 py-1 bg-amber-500 text-slate-950 font-black text-xs rounded-lg">Up to 25% OFF</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-slate-900">
+                    {dealItems.map(p => (
+                      <ProductCard key={p.id} product={p} onAddToCart={handleAddToCart} onBuyNow={handleBuyNow} onToggleWishlist={handleToggleWishlist} isWishlisted={wishlistIds.includes(p.id)} onQuickView={setQuickViewProduct} />
+                    ))}
+                  </div>
+                </div>
+
+                {/* CATALOG SECTION WITH FILTERS */}
+                <div id="catalog" className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-6">
+                  <div className="flex justify-between items-center flex-wrap gap-4 border-b pb-4">
+                    <div>
+                      <h3 className="text-2xl font-black text-slate-900">Full Product Catalog</h3>
+                      <p className="text-xs text-slate-500">Showing {filteredProducts.length} verified products</p>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <label className="text-xs font-bold text-slate-600">Sort By:</label>
+                      <select 
+                        value={sortBy} 
+                        onChange={(e) => setSortBy(e.target.value)} 
+                        className="p-2 border rounded-xl text-xs font-bold bg-slate-50 outline-none focus:ring-2 focus:ring-sky-500"
+                      >
+                        <option value="popular">Most Popular</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest Arrivals</option>
+                        <option value="rating">Highest Rated</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Filters Bar */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs">
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Prescription Status</label>
+                      <select value={rxFilter} onChange={(e) => setRxFilter(e.target.value)} className="w-full p-2 bg-white border rounded-xl font-bold">
+                        <option value="all">All (Rx & OTC Items)</option>
+                        <option value="rx">Prescription Required (Rx Only)</option>
+                        <option value="otc">Over-The-Counter (OTC Only)</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Max Price: ₹{maxPrice.toLocaleString('en-IN')}</label>
+                      <input type="range" min="300" max="10000" step="100" value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="w-full accent-sky-600" />
+                    </div>
+
+                    <div className="flex items-end">
+                      <button 
+                        onClick={() => {
+                          setSelectedCategory('all');
+                          setSearchQuery('');
+                          setRxFilter('all');
+                          setMaxPrice(10000);
+                          setSortBy('popular');
+                        }}
+                        className="w-full py-2 bg-slate-200 hover:bg-slate-300 font-bold rounded-xl text-slate-800 transition-colors"
+                      >
+                        Reset All Filters
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Catalog Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {filteredProducts.map(p => (
+                      <ProductCard key={p.id} product={p} onAddToCart={handleAddToCart} onBuyNow={handleBuyNow} onToggleWishlist={handleToggleWishlist} isWishlisted={wishlistIds.includes(p.id)} onQuickView={setQuickViewProduct} />
+                    ))}
+                  </div>
+
+                </div>
+
+              </div>
+            </React.Fragment>
+          )}
+
+          {/* FOOTER */}
+          <footer className="bg-slate-950 text-slate-400 text-xs border-t border-slate-800 py-12 px-4">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+              <div className="space-y-3">
+                <div className="font-black text-xl text-white">BAWAA <span className="gradient-brand-text">MEDICAL</span></div>
+                <p className="text-slate-400 leading-relaxed">Your trusted online marketplace for ISO 13485 surgical supplies, FDA-approved pet medicines, and veterinary accessories.</p>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-white text-sm mb-3">Customer Service</h4>
+                <ul className="space-y-2">
+                  <li><a href="#" onClick={(e) => { e.preventDefault(); alert('Helpline: +91 1800-BAWAA-MED'); }} className="hover:text-white">Contact Us</a></li>
+                  <li><a href="#" onClick={(e) => { e.preventDefault(); alert('Shipping Info: Express Cold-Chain Available.'); }} className="hover:text-white">Shipping & Cold Chain</a></li>
+                  <li><a href="#" onClick={(e) => { e.preventDefault(); alert('Returns: 14-day replacement guarantee.'); }} className="hover:text-white">Returns & Refunds</a></li>
+                  <li><a href="#" onClick={(e) => { e.preventDefault(); setTrackingModalOpen(true); }} className="hover:text-white">Order Tracking</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-white text-sm mb-3">Categories</h4>
+                <ul className="space-y-2">
+                  <li><a href="#" onClick={(e) => { e.preventDefault(); setSelectedCategory('surgical'); setSearchQuery(''); }} className="hover:text-white">Surgical Items & Instruments</a></li>
+                  <li><a href="#" onClick={(e) => { e.preventDefault(); setSelectedCategory('pet_accessories'); setSearchQuery(''); }} className="hover:text-white">Pet Accessories & Beds</a></li>
+                  <li><a href="#" onClick={(e) => { e.preventDefault(); setSelectedCategory('pet_medicine'); setSearchQuery(''); }} className="hover:text-white">Pet Medicines & Chewables</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-white text-sm mb-3">Contact Information</h4>
+                <p className="text-slate-400 leading-relaxed">
+                  BAWAA Healthcare HQ<br />
+                  104 Medical Enclave, Sector 18<br />
+                  New Delhi - 110001, India<br />
+                  Phone: +91 98765 43210<br />
+                  Email: support@bawaamedical.com
+                </p>
+              </div>
+            </div>
+
+            <div className="border-t border-slate-900 pt-6 text-center text-slate-500">
+              © 2026 BAWAA Medical Marketplace Inc. All rights reserved. ISO 13485 & FDA Vet Compliant.
+            </div>
+          </footer>
+
+          {/* CART DRAWER MODAL */}
+          {cartDrawerOpen && (
+            <div className="fixed inset-0 z-50 overflow-hidden bg-slate-950/60 backdrop-blur-sm flex justify-end">
+              <div className="w-full max-w-md bg-white shadow-2xl flex flex-col h-full animate-slide-in-right">
+                <div className="p-4 bg-slate-950 text-white flex justify-between items-center border-b border-sky-900/40">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sky-400">🛒</span>
+                    <h3 className="font-extrabold text-base">Shopping Cart ({cartItemCount})</h3>
+                  </div>
+                  <button onClick={() => setCartDrawerOpen(false)} className="text-slate-400 hover:text-white font-bold text-lg">✕</button>
+                </div>
+                
+                <div className="flex-1 overflow-y-auto p-4 space-y-3">
+                  {cartItems.length > 0 ? (
+                    cartItems.map(item => (
+                      <div key={item.id} className="p-3 bg-slate-50 border rounded-2xl flex gap-3 relative">
+                        <img src={item.image} alt={item.name} className="w-16 h-16 object-cover rounded-xl border bg-white" />
+                        <div className="flex-1 min-w-0 space-y-1">
+                          <h4 className="font-bold text-xs text-slate-900 line-clamp-1">{item.name}</h4>
+                          <div className="text-xs font-black text-slate-950">₹{item.price.toLocaleString('en-IN')}</div>
+                          
+                          <div className="flex items-center justify-between pt-1">
+                            <div className="flex items-center border rounded-lg bg-white">
+                              <button onClick={() => handleUpdateQty(item.id, -1)} className="px-2.5 py-0.5 text-slate-700 font-bold hover:bg-slate-100">-</button>
+                              <span className="px-2 text-xs font-bold">{item.quantity}</span>
+                              <button onClick={() => handleUpdateQty(item.id, 1)} className="px-2.5 py-0.5 text-slate-700 font-bold hover:bg-slate-100">+</button>
+                            </div>
+                            <button onClick={() => handleUpdateQty(item.id, -item.quantity)} className="text-rose-600 font-bold text-xs hover:underline">Remove</button>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center py-16 space-y-3 text-slate-500">
+                      <div className="text-4xl">🛒</div>
+                      <div className="font-bold text-sm text-slate-900">Your Cart is Empty</div>
+                      <p className="text-xs text-slate-500">Add medical supplies or pet products to get started!</p>
+                    </div>
+                  )}
+                </div>
+
+                {cartItems.length > 0 && (
+                  <div className="p-4 bg-slate-50 border-t space-y-3 text-xs">
+                    
+                    {/* Coupon Input */}
+                    <div className="space-y-1">
+                      <div className="flex gap-2">
+                        <input 
+                          type="text" 
+                          placeholder="Coupon Code (e.g. BAWAA10)"
+                          value={couponInput}
+                          onChange={(e) => setCouponInput(e.target.value)}
+                          className="flex-1 p-2 border rounded-xl font-bold bg-white text-xs uppercase"
+                        />
+                        <button onClick={handleApplyCoupon} className="px-4 py-2 bg-slate-900 text-white font-bold rounded-xl text-xs">Apply</button>
+                      </div>
+                      {appliedCoupon && <p className="text-emerald-600 font-bold text-[11px]">✓ Coupon {appliedCoupon.code} applied ({appliedCoupon.label})</p>}
+                      {couponError && <p className="text-rose-600 font-bold text-[11px]">{couponError}</p>}
+                    </div>
+
+                    <div className="space-y-1 pt-2 border-t font-medium">
+                      <div className="flex justify-between"><span>Subtotal:</span><span>₹{cartSubtotal.toLocaleString('en-IN')}</span></div>
+                      {appliedCoupon && <div className="flex justify-between text-emerald-600 font-bold"><span>Discount:</span><span>-₹{discountAmount.toLocaleString('en-IN')}</span></div>}
+                      <div className="flex justify-between"><span>Delivery Fee:</span><span>{deliveryFee === 0 ? <span className="text-emerald-600 font-bold">FREE</span> : `₹${deliveryFee}`}</span></div>
+                      <div className="flex justify-between text-sm font-black text-slate-950 pt-2 border-t"><span>Total Amount:</span><span className="text-sky-600">₹{cartTotal.toLocaleString('en-IN')}</span></div>
+                    </div>
+
+                    <button 
+                      onClick={() => { setCartDrawerOpen(false); setCheckoutStep(1); setCheckoutModalOpen(true); }}
+                      className="w-full py-3 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs rounded-xl shadow uppercase tracking-wider transition-all"
+                    >
+                      Proceed to Checkout →
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* WISHLIST DRAWER MODAL */}
+          {wishlistDrawerOpen && (
+            <div className="fixed inset-0 z-50 overflow-hidden bg-slate-950/60 backdrop-blur-sm flex justify-end">
+              <div className="w-full max-w-md bg-white shadow-2xl flex flex-col h-full animate-slide-in-right">
+                <div className="p-4 bg-slate-950 text-white flex justify-between items-center border-b border-sky-900/40">
+                  <div className="flex items-center gap-2">
+                    <span className="text-rose-500">❤️</span>
+                    <h3 className="font-extrabold text-base">My Saved Wishlist ({wishlistIds.length})</h3>
+                  </div>
+                  <button onClick={() => setWishlistDrawerOpen(false)} className="text-slate-400 hover:text-white font-bold text-lg">✕</button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-4 space-y-3">
+                  {wishlistedProducts.length > 0 ? (
+                    wishlistedProducts.map(item => (
+                      <div key={item.id} className="p-3 bg-slate-50 border rounded-2xl flex gap-3">
+                        <img src={item.image} alt={item.name} className="w-16 h-16 object-cover rounded-xl border bg-white" />
+                        <div className="flex-1 min-w-0 space-y-1">
+                          <h4 className="font-bold text-xs text-slate-900 line-clamp-1">{item.name}</h4>
+                          <div className="text-xs font-black text-slate-950">₹{item.price.toLocaleString('en-IN')}</div>
+                          
+                          <div className="flex items-center gap-2 pt-1">
+                            <button 
+                              onClick={() => { handleAddToCart(item); handleToggleWishlist(item.id); }}
+                              className="px-3 py-1 bg-sky-500 text-slate-950 font-bold text-[11px] rounded-lg shadow"
+                            >
+                              Move to Cart
+                            </button>
+                            <button 
+                              onClick={() => handleToggleWishlist(item.id)}
+                              className="px-2 py-1 bg-slate-200 text-rose-700 font-bold text-[11px] rounded-lg hover:bg-rose-100"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center py-16 space-y-3 text-slate-500">
+                      <div className="text-4xl">❤️</div>
+                      <div className="font-bold text-sm text-slate-900">Your Wishlist is Empty</div>
+                      <p className="text-xs text-slate-500">Click the heart icon on any product card to save it here!</p>
+                    </div>
+                  )}
+                </div>
+
+                {wishlistedProducts.length > 0 && (
+                  <div className="p-4 bg-slate-50 border-t space-y-2">
+                    <button 
+                      onClick={() => {
+                        wishlistedProducts.forEach(p => handleAddToCart(p));
+                        setWishlistIds([]);
+                        setWishlistDrawerOpen(false);
+                        setCartDrawerOpen(true);
+                      }}
+                      className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-sky-400 font-black text-xs rounded-xl shadow uppercase"
+                    >
+                      Move All Wishlist Items to Cart 🛍️
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* MULTI-STEP CHECKOUT MODAL */}
+          {checkoutModalOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-5 border border-sky-900/30">
+                
+                {/* Checkout Header */}
+                <div className="flex justify-between items-center border-b pb-3">
+                  <div>
+                    <h3 className="font-extrabold text-xl text-slate-900">BAWAA Checkout</h3>
+                    <p className="text-xs text-slate-500">Step {checkoutStep} of 3 — Secure Medical Order Processing</p>
+                  </div>
+                  <button onClick={() => setCheckoutModalOpen(false)} className="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+                </div>
+
+                {/* Progress Indicators */}
+                <div className="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                  <div className={`p-2 rounded-xl ${checkoutStep >= 1 ? 'bg-sky-500 text-slate-950' : 'bg-slate-100 text-slate-400'}`}>1. Delivery Address</div>
+                  <div className={`p-2 rounded-xl ${checkoutStep >= 2 ? 'bg-sky-500 text-slate-950' : 'bg-slate-100 text-slate-400'}`}>2. Order Summary</div>
+                  <div className={`p-2 rounded-xl ${checkoutStep >= 3 ? 'bg-sky-500 text-slate-950' : 'bg-slate-100 text-slate-400'}`}>3. Payment</div>
+                </div>
+
+                {/* Step 1: Delivery Address */}
+                {checkoutStep === 1 && (
+                  <div className="space-y-4 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Full Name</label>
+                        <input type="text" defaultValue={user?.name || 'Dr. Rahul Sharma'} className="w-full p-2.5 bg-slate-50 border rounded-xl font-bold" />
+                      </div>
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">Phone Number</label>
+                        <input type="text" defaultValue={user?.phone || '+91 98765 43210'} className="w-full p-2.5 bg-slate-50 border rounded-xl font-bold" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block font-bold text-slate-700 mb-1">Delivery Street Address</label>
+                      <input type="text" defaultValue={user?.address || '104 Medical Enclave, Sector 18'} className="w-full p-2.5 bg-slate-50 border rounded-xl font-bold" />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">City</label>
+                        <input type="text" defaultValue={user?.city || 'New Delhi'} className="w-full p-2.5 bg-slate-50 border rounded-xl font-bold" />
+                      </div>
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">State</label>
+                        <input type="text" defaultValue="Delhi" className="w-full p-2.5 bg-slate-50 border rounded-xl font-bold" />
+                      </div>
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">PIN Code</label>
+                        <input type="text" defaultValue={user?.pincode || '110001'} className="w-full p-2.5 bg-slate-50 border rounded-xl font-bold" />
+                      </div>
+                    </div>
+
+                    <button onClick={() => setCheckoutStep(2)} className="w-full py-3 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs rounded-xl shadow uppercase">
+                      Continue to Order Summary →
+                    </button>
+                  </div>
+                )}
+
+                {/* Step 2: Order Summary */}
+                {checkoutStep === 2 && (
+                  <div className="space-y-4 text-xs">
+                    <div className="max-h-48 overflow-y-auto space-y-2 border p-3 rounded-2xl">
+                      {cartItems.map(item => (
+                        <div key={item.id} className="flex justify-between items-center text-xs">
+                          <span className="font-bold">{item.name} x {item.quantity}</span>
+                          <span className="font-black">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {cartItems.some(i => i.rxRequired) && (
+                      <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1">
+                        <span className="font-bold text-amber-900">💊 Prescription File Required</span>
+                        <p className="text-[11px] text-amber-800">Your cart contains prescription items. Upload prescription file for doctor verification.</p>
+                        <button onClick={() => alert('Prescription file uploaded & verified!')} className="px-3 py-1 bg-amber-500 text-slate-950 font-bold rounded text-[10px]">
+                          Upload Rx File
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="p-3 bg-slate-950 text-white rounded-xl space-y-1 font-medium">
+                      <div className="flex justify-between"><span>Subtotal:</span><span>₹{cartSubtotal.toLocaleString('en-IN')}</span></div>
+                      <div className="flex justify-between text-emerald-400 font-bold"><span>Delivery Charge:</span><span>FREE</span></div>
+                      <div className="flex justify-between text-sm font-black pt-1 border-t border-slate-800"><span>Total Billed:</span><span className="text-sky-400">₹{cartTotal.toLocaleString('en-IN')}</span></div>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <button onClick={() => setCheckoutStep(1)} className="w-1/3 py-3 bg-slate-200 font-bold rounded-xl">Back</button>
+                      <button onClick={() => setCheckoutStep(3)} className="w-2/3 py-3 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black rounded-xl shadow uppercase">Proceed to Payment →</button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Payment */}
+                {checkoutStep === 3 && (
+                  <div className="space-y-4 text-xs">
+                    <div className="space-y-2">
+                      <label className="block font-bold text-slate-700">Select Payment Option</label>
+                      {['UPI / Google Pay / PhonePe', 'Credit / Debit Card', 'Net Banking', 'Cash on Delivery (COD)'].map((method, idx) => (
+                        <label key={idx} className="flex items-center gap-3 p-3 bg-slate-50 border rounded-xl cursor-pointer hover:bg-slate-100 font-bold">
+                          <input type="radio" name="payment" defaultChecked={idx === 0} className="accent-sky-600" />
+                          <span>{method}</span>
+                        </label>
+                      ))}
+                    </div>
+
+                    <button 
+                      onClick={() => {
+                        const newOrd = {
+                          id: 'ORD-2026-' + Math.floor(1000 + Math.random() * 9000),
+                          date: new Date().toISOString().split('T')[0],
+                          items: [...cartItems],
+                          total: cartTotal,
+                          status: 'Prescription Verified & Confirmed',
+                          address: { name: user?.name || 'Customer', phone: user?.phone || '', street: '104 Medical Enclave', city: 'New Delhi', pin: '110001' },
+                          paymentMethod: 'Prepaid (UPI)',
+                          estimatedDelivery: 'Tomorrow by 2:00 PM'
+                        };
+                        setOrders(prev => [newOrd, ...prev]);
+                        setCartItems([]);
+                        setCheckoutStep(4);
+                        
+                        try {
+                          confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 } });
+                        } catch(e) {}
+                      }}
+                      className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl shadow uppercase tracking-wider"
+                    >
+                      Confirm Order & Pay ₹{cartTotal.toLocaleString('en-IN')}
+                    </button>
+                  </div>
+                )}
+
+                {/* Step 4: Order Confirmed */}
+                {checkoutStep === 4 && (
+                  <div className="text-center py-6 space-y-4 text-xs">
+                    <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-black">✓</div>
+                    <h4 className="text-2xl font-black text-slate-900">Order Placed Successfully!</h4>
+                    <p className="text-slate-600 max-w-sm mx-auto">Your order ID is <span className="font-bold text-sky-600">{orders[0]?.id}</span>. We have dispatched your medical package with cold-chain protection.</p>
+                    
+                    <div className="flex justify-center gap-3 pt-2">
+                      <button 
+                        onClick={() => {
+                          setCheckoutModalOpen(false);
+                          setSelectedOrderToTrack(orders[0]);
+                          setTrackingModalOpen(true);
+                        }}
+                        className="px-6 py-2.5 bg-sky-500 text-slate-950 font-bold text-xs rounded-xl shadow"
+                      >
+                        Track Order Status 📦
+                      </button>
+                      <button onClick={() => setCheckoutModalOpen(false)} className="px-5 py-2.5 bg-slate-900 text-white font-bold text-xs rounded-xl">
+                        Done
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+              </div>
+            </div>
+          )}
+
+          {/* ORDER TRACKING MODAL */}
+          {trackingModalOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-xl w-full p-6 space-y-4 border border-slate-200">
+                <div className="flex justify-between items-center border-b pb-3">
+                  <h3 className="font-extrabold text-base text-slate-900">Live Order Delivery Tracker</h3>
+                  <button onClick={() => setTrackingModalOpen(false)} className="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+                </div>
+
+                <div className="p-4 bg-sky-50 border border-sky-200 rounded-2xl space-y-2 text-xs">
+                  <div className="font-bold text-sky-950">Order ID: {selectedOrderToTrack?.id || 'ORD-2026-9812'}</div>
+                  <div className="text-emerald-700 font-bold">Status: {selectedOrderToTrack?.status || 'In Transit'}</div>
+                  <div className="text-slate-600">Estimated Delivery: {selectedOrderToTrack?.estimatedDelivery || 'Tomorrow by 2:00 PM'}</div>
+                </div>
+
+                {/* Timeline Pipeline */}
+                <div className="space-y-3 text-xs font-bold pt-2">
+                  <div className="flex items-center gap-3 text-emerald-600">✓ 1. Order Placed</div>
+                  <div className="flex items-center gap-3 text-emerald-600">✓ 2. Order Confirmed & Rx Verified</div>
+                  <div className="flex items-center gap-3 text-emerald-600">✓ 3. Packed in Cold-Chain Sealed Box</div>
+                  <div className="flex items-center gap-3 text-sky-600 animate-pulse">🚚 4. Shipped / Out for Delivery</div>
+                  <div className="flex items-center gap-3 text-slate-400">⚪ 5. Delivered</div>
+                </div>
+
+                <button onClick={() => setTrackingModalOpen(false)} className="w-full py-2.5 bg-slate-900 text-white font-bold text-xs rounded-xl">
+                  Close Tracker
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* ADMIN DASHBOARD MODAL */}
+          {adminDashboardOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-4xl w-full p-6 space-y-5 border border-sky-900/40">
+                <div className="flex justify-between items-center border-b pb-3">
+                  <div>
+                    <h3 className="font-extrabold text-xl text-slate-900">BAWAA Master Admin Control Panel</h3>
+                    <p className="text-xs text-slate-500">Manage products, view analytics, process orders & moderate reviews</p>
+                  </div>
+                  <button onClick={() => setAdminDashboardOpen(false)} className="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+                </div>
+
+                {/* Admin Tabs */}
+                <div className="flex gap-2 border-b pb-2 text-xs font-bold overflow-x-auto">
+                  {['analytics', 'products', 'orders', 'inventory'].map(tab => (
+                    <button 
+                      key={tab}
+                      onClick={() => setAdminTab(tab)}
+                      className={`px-4 py-2 rounded-xl capitalize ${adminTab === tab ? 'bg-sky-500 text-slate-950' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Analytics View */}
+                {adminTab === 'analytics' && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                    <div className="p-4 bg-sky-50 border rounded-2xl space-y-1">
+                      <div className="text-slate-500 font-bold">Total Sales</div>
+                      <div className="text-2xl font-black text-sky-900">₹1,42,890</div>
+                    </div>
+                    <div className="p-4 bg-teal-50 border rounded-2xl space-y-1">
+                      <div className="text-slate-500 font-bold">Total Orders</div>
+                      <div className="text-2xl font-black text-teal-900">{orders.length + 42}</div>
+                    </div>
+                    <div className="p-4 bg-amber-50 border rounded-2xl space-y-1">
+                      <div className="text-slate-500 font-bold">Active Customers</div>
+                      <div className="text-2xl font-black text-amber-900">184</div>
+                    </div>
+                    <div className="p-4 bg-emerald-50 border rounded-2xl space-y-1">
+                      <div className="text-slate-500 font-bold">Low Stock Alerts</div>
+                      <div className="text-2xl font-black text-emerald-900">1 Item</div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Products CRUD Table */}
+                {adminTab === 'products' && (
+                  <div className="space-y-3 text-xs">
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-slate-700">Product List ({products.length})</span>
+                      <button onClick={() => setNewProductModalOpen(true)} className="px-3.5 py-1.5 bg-sky-500 text-slate-950 font-bold rounded-xl shadow">+ Add Product</button>
+                    </div>
+
+                    <div className="overflow-x-auto border rounded-2xl">
+                      <table className="w-full text-left border-collapse">
+                        <thead>
+                          <tr className="bg-slate-950 text-white font-bold uppercase text-[10px]">
+                            <th className="p-2.5">Title</th>
+                            <th className="p-2.5">Category</th>
+                            <th className="p-2.5">Price</th>
+                            <th className="p-2.5">Rx Req.</th>
+                            <th className="p-2.5">Stock</th>
+                            <th className="p-2.5">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y text-xs">
+                          {products.map(p => (
+                            <tr key={p.id}>
+                              <td className="p-2.5 font-bold line-clamp-1">{p.name}</td>
+                              <td className="p-2.5 text-slate-600 capitalize">{p.category}</td>
+                              <td className="p-2.5 font-bold text-sky-700">₹{p.price}</td>
+                              <td className="p-2.5">{p.rxRequired ? '⚠️ Yes' : 'No'}</td>
+                              <td className="p-2.5">
+                                <button onClick={() => setProducts(prev => prev.map(x => x.id === p.id ? { ...x, inStock: !x.inStock } : x))} className={`px-2 py-0.5 rounded font-bold text-[10px] ${p.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
+                                  {p.inStock ? 'In Stock' : 'Out of Stock'}
+                                </button>
+                              </td>
+                              <td className="p-2.5">
+                                <button onClick={() => setProducts(prev => prev.filter(x => x.id !== p.id))} className="text-rose-600 font-bold hover:underline">Delete</button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+
+                {/* Orders View */}
+                {adminTab === 'orders' && (
+                  <div className="space-y-3 text-xs">
+                    <span className="font-bold text-slate-700">Recent Customer Orders</span>
+                    <div className="space-y-2">
+                      {orders.map(o => (
+                        <div key={o.id} className="p-3 bg-slate-50 border rounded-2xl flex justify-between items-center">
+                          <div>
+                            <div className="font-bold text-slate-900">{o.id} • {o.date}</div>
+                            <div className="text-slate-500">Items: {o.items.length} | Billed: ₹{o.total}</div>
+                          </div>
+                          <span className="px-2.5 py-1 bg-sky-100 text-sky-800 font-bold rounded-lg">{o.status}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Inventory View */}
+                {adminTab === 'inventory' && (
+                  <div className="space-y-3 text-xs">
+                    <span className="font-bold text-slate-700">Stock Inventory Tracking</span>
+                    <p className="text-slate-500">All items are currently within safe operational stock levels (&gt; 20 units).</p>
+                  </div>
+                )}
+
+                <button onClick={() => setAdminDashboardOpen(false)} className="w-full py-2.5 bg-slate-900 text-white font-bold text-xs rounded-xl">
+                  Close Admin Panel
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* ADD PRODUCT MODAL FOR ADMIN */}
+          {newProductModalOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 text-xs border border-sky-900/30">
+                <div className="flex justify-between items-center border-b pb-2">
+                  <h4 className="font-extrabold text-base text-slate-900">Add New Product to Database</h4>
+                  <button onClick={() => setNewProductModalOpen(false)} className="text-slate-400 font-bold">✕</button>
+                </div>
+                <form onSubmit={(e) => {
+                  e.preventDefault();
+                  const form = e.target;
+                  const newP = {
+                    id: 'prod-' + Date.now(),
+                    name: form.name.value,
+                    category: form.category.value,
+                    subcategory: 'General',
+                    price: Number(form.price.value),
+                    originalPrice: Number(form.price.value) * 1.2,
+                    rating: 5.0,
+                    reviewCount: 1,
+                    inStock: true,
+                    rxRequired: form.rxRequired.checked,
+                    image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80',
+                    description: 'Newly added catalog item.'
+                  };
+                  setProducts(prev => [newP, ...prev]);
+                  setNewProductModalOpen(false);
+                }} className="space-y-3">
+                  <div>
+                    <label className="block font-bold mb-1">Product Title</label>
+                    <input name="name" required placeholder="e.g. BAWAA Surgical Scissors" className="w-full p-2 border rounded-xl font-bold bg-slate-50" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">Category</label>
+                    <select name="category" className="w-full p-2 border rounded-xl font-bold bg-slate-50">
+                      <option value="surgical">Surgical Items</option>
+                      <option value="pet_accessories">Pet Accessories</option>
+                      <option value="pet_medicine">Pet Medicines</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">Price (₹)</label>
+                    <input name="price" type="number" required placeholder="499" className="w-full p-2 border rounded-xl font-bold bg-slate-50" />
+                  </div>
+                  <label className="flex items-center gap-2 font-bold cursor-pointer">
+                    <input name="rxRequired" type="checkbox" className="accent-sky-600" />
+                    <span>Requires Doctor Prescription (Rx)</span>
+                  </label>
+                  <button type="submit" className="w-full py-3 bg-sky-500 text-slate-950 font-black text-xs rounded-xl shadow uppercase">Add to Marketplace</button>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* PRODUCT QUICK VIEW MODAL */}
+          {quickViewProduct && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-3xl w-full p-6 space-y-4 border border-slate-200">
+                <div className="flex justify-between items-start border-b pb-3">
+                  <div>
+                    <span className="text-xs font-bold text-sky-600 uppercase">{quickViewProduct.category} • {quickViewProduct.subcategory}</span>
+                    <h3 className="font-black text-xl text-slate-900">{quickViewProduct.name}</h3>
+                  </div>
+                  <button onClick={() => setQuickViewProduct(null)} className="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
+                  <div className="space-y-2">
+                    <div className="h-64 rounded-2xl overflow-hidden bg-slate-100 border">
+                      <img src={quickViewProduct.image} alt={quickViewProduct.name} className="w-full h-full object-cover" />
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-3xl font-black text-slate-950">₹{quickViewProduct.price.toLocaleString('en-IN')}</span>
+                      {quickViewProduct.originalPrice && <span className="text-sm text-slate-400 line-through">₹{quickViewProduct.originalPrice.toLocaleString('en-IN')}</span>}
+                    </div>
+
+                    <p className="text-slate-600 leading-relaxed">{quickViewProduct.description}</p>
+
+                    <div className="p-3 bg-sky-50 border border-sky-200 rounded-xl space-y-1">
+                      <span className="font-bold text-sky-950">⭐ Rating & Reviews Breakdown</span>
+                      <div className="text-slate-700">★ {quickViewProduct.rating} / 5.0 ({quickViewProduct.reviewCount} customer reviews)</div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 pt-2">
+                      <button 
+                        onClick={() => { handleAddToCart(quickViewProduct); setQuickViewProduct(null); }}
+                        className="py-3 bg-slate-900 text-sky-400 font-bold text-xs rounded-xl hover:bg-slate-800"
+                      >
+                        Add to Cart
+                      </button>
+                      <button 
+                        onClick={() => { handleBuyNow(quickViewProduct); }}
+                        className="py-3 bg-sky-500 text-slate-950 font-black text-xs rounded-xl shadow hover:bg-sky-400"
+                      >
+                        Buy Now
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* USER AUTH MODAL */}
+          {authModalOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 text-xs border border-sky-900/30">
+                <div className="flex justify-between items-center border-b pb-2">
+                  <h4 className="font-extrabold text-base text-slate-900">{authMode === 'login' ? 'Customer Sign In' : 'Create Account'}</h4>
+                  <button onClick={() => setAuthModalOpen(false)} className="text-slate-400 font-bold text-base">✕</button>
+                </div>
+                <form onSubmit={(e) => {
+                  e.preventDefault();
+                  const form = e.target;
+                  setUser({
+                    name: form.name?.value || 'Customer User',
+                    email: form.email.value,
+                    phone: '+91 98765 43210',
+                    address: '104 Medical Enclave',
+                    city: 'New Delhi',
+                    role: 'customer'
+                  });
+                  setAuthModalOpen(false);
+                }} className="space-y-3">
+                  {authMode === 'signup' && (
+                    <div>
+                      <label className="block font-bold mb-1">Full Name</label>
+                      <input name="name" required placeholder="Dr. Rahul Sharma" className="w-full p-2.5 border rounded-xl font-bold bg-slate-50" />
+                    </div>
+                  )}
+                  <div>
+                    <label className="block font-bold mb-1">Email Address</label>
+                    <input name="email" type="email" required placeholder="name@example.com" className="w-full p-2.5 border rounded-xl font-bold bg-slate-50" />
+                  </div>
+                  <div>
+                    <label className="block font-bold mb-1">Password</label>
+                    <input type="password" required placeholder="••••••••" className="w-full p-2.5 border rounded-xl font-bold bg-slate-50" />
+                  </div>
+                  <button type="submit" className="w-full py-3 bg-sky-500 text-slate-950 font-black text-xs rounded-xl shadow uppercase">
+                    {authMode === 'login' ? 'Sign In' : 'Create Account'}
+                  </button>
+                </form>
+                <div className="text-center pt-2">
+                  <button onClick={() => setAuthMode(authMode === 'login' ? 'signup' : 'login')} className="text-sky-600 font-bold hover:underline">
+                    {authMode === 'login' ? "Don't have an account? Sign Up" : "Already have an account? Sign In"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* USER PROFILE MODAL */}
+          {profileModalOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 text-xs border border-sky-900/30">
+                <div className="flex justify-between items-center border-b pb-2">
+                  <h4 className="font-extrabold text-base text-slate-900">My Account Profile</h4>
+                  <button onClick={() => setProfileModalOpen(false)} className="text-slate-400 font-bold text-base">✕</button>
+                </div>
+
+                <div className="p-3 bg-sky-50 border rounded-2xl space-y-1 font-medium">
+                  <div className="font-bold text-slate-900 text-sm">{user?.name}</div>
+                  <div className="text-slate-600">{user?.email}</div>
+                  <div className="text-slate-600">{user?.phone}</div>
+                  <div className="text-slate-600">{user?.address}, {user?.city}</div>
+                </div>
+
+                <div className="space-y-2">
+                  <h5 className="font-bold text-slate-900">Order History ({orders.length})</h5>
+                  {orders.map(o => (
+                    <div key={o.id} className="p-2.5 bg-slate-50 border rounded-xl flex justify-between items-center">
+                      <div>
+                        <div className="font-bold">{o.id}</div>
+                        <div className="text-[11px] text-slate-500">{o.date} • ₹{o.total}</div>
+                      </div>
+                      <span className="px-2 py-0.5 bg-sky-100 text-sky-800 font-bold rounded text-[10px]">{o.status}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <button onClick={() => { setUser(null); setProfileModalOpen(false); }} className="w-full py-2.5 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold rounded-xl">
+                  Sign Out of Account
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* LOCATION SELECTOR MODAL */}
+          {locationModalOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 text-xs border border-sky-900/30">
+                <div className="flex justify-between items-center border-b pb-2">
+                  <h4 className="font-extrabold text-base text-slate-900">Choose Delivery Location</h4>
+                  <button onClick={() => setLocationModalOpen(false)} className="text-slate-400 font-bold text-base">✕</button>
+                </div>
+                <div className="space-y-2">
+                  {['New Delhi - 110001', 'Mumbai - 400001', 'Bengaluru - 560001', 'Hyderabad - 500001'].map((loc, idx) => (
+                    <button 
+                      key={idx}
+                      onClick={() => { setDeliveryLocation(loc); setLocationModalOpen(false); }}
+                      className="w-full p-3 bg-slate-50 border rounded-xl text-left font-bold hover:bg-sky-50 hover:border-sky-300"
+                    >
+                      📍 {loc}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+        </div>
+      );
+    }
+
+    // HELPER PRODUCT CARD COMPONENT
+    function ProductCard({ product, onAddToCart, onBuyNow, onToggleWishlist, isWishlisted, onQuickView }) {
+      const discount = product.originalPrice ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
+      
+      return (
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 card-hover-shadow flex flex-col justify-between space-y-3 relative text-left group">
+          <div>
+            {/* Image Container */}
+            <div className="relative h-44 rounded-xl overflow-hidden bg-slate-100 mb-3 cursor-pointer" onClick={() => onQuickView(product)}>
+              <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              
+              {/* Badges */}
+              <div className="absolute top-2 left-2 flex flex-col gap-1 z-10 pointer-events-none">
+                {product.rxRequired ? (
+                  <span className="bg-rose-600 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow">Rx Required</span>
+                ) : (
+                  <span className="bg-sky-600 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow">OTC</span>
+                )}
+              </div>
+
+              {/* Discount Tag */}
+              {discount > 0 && (
+                <span className="absolute top-2 right-2 bg-amber-500 text-slate-950 font-black text-[9px] px-2 py-0.5 rounded shadow">
+                  {discount}% OFF
+                </span>
+              )}
+
+              {/* Heart Wishlist Button */}
+              <button 
+                onClick={(e) => { e.stopPropagation(); onToggleWishlist(product.id); }}
+                className={`absolute bottom-2 right-2 p-2 rounded-full shadow text-xs transition-transform hover:scale-110 ${
+                  isWishlisted ? 'bg-rose-100 text-rose-600 border border-rose-300' : 'bg-white/90 text-slate-400 hover:text-rose-500'
+                }`}
+                title={isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
+              >
+                {isWishlisted ? '❤️' : '🤍'}
+              </button>
+            </div>
+
+            {/* Subcategory & Title */}
+            <div className="text-[10px] text-sky-600 font-extrabold uppercase">{product.subcategory}</div>
+            <h4 onClick={() => onQuickView(product)} className="font-extrabold text-sm text-slate-900 line-clamp-2 mt-0.5 hover:text-sky-600 cursor-pointer">
+              {product.name}
+            </h4>
+            <p className="text-xs text-slate-500 line-clamp-2 mt-1">{product.description}</p>
+            
+            {/* Rating */}
+            <div className="flex items-center gap-1 mt-2 text-amber-500 text-xs font-bold">
+              ★ {product.rating} <span className="text-slate-400 font-normal">({product.reviewCount})</span>
+            </div>
+          </div>
+
+          {/* Pricing & CTA Buttons */}
+          <div className="pt-3 border-t border-slate-100 space-y-2.5">
+            <div className="flex items-baseline justify-between">
+              <div>
+                <span className="text-lg font-black text-slate-950">₹{product.price.toLocaleString('en-IN')}</span>
+                {product.originalPrice && <span className="ml-2 text-xs text-slate-400 line-through">₹{product.originalPrice.toLocaleString('en-IN')}</span>}
+              </div>
+              <span className="text-[10px] font-bold text-emerald-600">In Stock</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => onAddToCart(product)}
+                className="py-2 px-2 rounded-xl bg-slate-900 text-sky-400 font-bold text-xs hover:bg-slate-800 transition-colors"
+              >
+                Add to Cart
+              </button>
+              <button
+                onClick={() => onBuyNow(product)}
+                className="py-2 px-2 rounded-xl bg-sky-500 text-slate-950 font-black text-xs hover:bg-sky-400 transition-colors shadow"
+              >
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // RENDER REACT ROOT
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
